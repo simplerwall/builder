@@ -316,10 +316,9 @@ locale_timestamp = int (locale_timestamp)
 # Enumerate localizations
 log_status (status.TITLE, 'Enumerate localizations')
 
-lng_content = '; ' + APP_NAME_SHORT + '\n'
-lng_content = lng_content + ';\n; DO NOT MODIFY THIS FILE -- YOUR CHANGES WILL BE ERASED!\n\n'
+lng_content = '; ' + APP_NAME_SHORT + '\n;\n; DO NOT MODIFY THIS FILE -- YOUR CHANGES WILL BE ERASED!\n;\n'
 lng_content = lng_content + '; Locales: https://github.com/henrypp/' + APP_NAME_SHORT + '/tree/master/bin/i18n\n'
-lng_content = lng_content + '; Src: https://github.com/henrypp/builder\n'
+lng_content = lng_content + '; Source: https://github.com/henrypp/builder\n\n'
 
 for name in i18n_files:
 	if not name.endswith ('.ini'):
@@ -330,7 +329,7 @@ for name in i18n_files:
 	locale_name = os.path.splitext (name)[0]
 	locale_path = os.path.join (I18N_DIRECTORY, name)
 	locale_sname = locale_name
-	locale_sname = get_locale_name (locale_name)
+	#locale_sname = get_locale_name (locale_name)
 
 	try:
 		ini_file = open (locale_path, mode='r', encoding=ENCODING)
